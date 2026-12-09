@@ -1,0 +1,28 @@
+{
+  "name": "deskpulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted, mobile-first command center for monitoring and managing AI agents across your machines.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @deskpulse/protocol && npm run build -w @deskpulse/agent && npm run build -w @deskpulse/hub && npm run build -w @deskpulse/web",
+    "build:protocol": "npm run build -w @deskpulse/protocol",
+    "build:agent": "npm run build -w @deskpulse/agent",
+    "build:hub": "npm run build -w @deskpulse/hub",
+    "build:web": "npm run build -w @deskpulse/web",
+    "start": "node apps/hub/dist/index.js",
+    "agent": "node apps/agent/dist/index.js",
+    "dev:hub": "node --watch apps/hub/dist/index.js",
+    "dev:agent": "node --watch apps/agent/dist/index.js",
+    "dev:web": "npm run dev -w @deskpulse/web",
+    "test": "npm run build:protocol && npm run build:agent && npm run build:hub && node --test \"tests/**/*.test.js\"",
+    "typecheck": "tsc -b packages/protocol apps/hub apps/agent apps/web"
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  hub:
+    build: .
+    container_name: deskpulse
+    ports:
+      - "8790:8790"
+    environment:
+      # Change this password before exposing the hub beyond your LAN.
+      DESKPULSE_PASSWORD: ${DESKPULSE_PASSWORD:-change-me}
+      DESKPULSE_DB: /data/deskpulse.sqlite
+      DESKPULSE_HOST: 0.0.0.0
+    volumes:
+      - deskpulse-data:/data
+    restart: unless-stopped
+
+volumes:
+  deskpulse-data:

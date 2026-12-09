@@ -1,0 +1,20 @@
+{
+  "name": "@deskpulse/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeskPulse agent: discovers AI-agent sessions on a machine and reports them to the hub.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@deskpulse/protocol": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.2"
+  }
+}
